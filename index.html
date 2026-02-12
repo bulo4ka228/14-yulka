@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юлька ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#ff4e91);
+background-size:400% 400%;
+animation:bgMove 18s ease infinite;
+color:#fff;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* INTRO */
+#intro{
+position:fixed;
+inset:0;
+background:#0f0c29;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+transition:1s;
+}
+
+#intro h1{
+font-family:'Playfair Display',serif;
+font-size:2.5rem;
+margin-bottom:20px;
+}
+
+#intro button{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff4e91,#ff8ac6);
+color:white;
+cursor:pointer;
+font-size:1rem;
+transition:.3s;
+}
+#intro button:hover{transform:scale(1.1)}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+text-align:center;
+}
+
+.glass{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.2);
+padding:40px;
+border-radius:25px;
+max-width:750px;
+width:100%;
+box-shadow:0 0 40px rgba(255,78,145,0.3);
+transition:transform .3s;
+}
+
+.glass:hover{
+transform:rotateY(3deg) rotateX(3deg);
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:3rem;
+margin-bottom:20px;
+}
+
+h2{
+font-family:'Playfair Display',serif;
+margin-bottom:15px;
+}
+
+button.main-btn{
+margin-top:25px;
+padding:14px 30px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff4e91,#ff8ac6);
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button.main-btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #ff4e91;
+}
+
+.timer{
+display:flex;
+gap:20px;
+margin-top:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.timer div{
+background:rgba(255,255,255,0.12);
+padding:15px;
+border-radius:15px;
+min-width:75px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+transition:.4s;
+cursor:pointer;
+}
+
+.gallery img:hover{
+transform:scale(1.07);
+box-shadow:0 0 20px rgba(255,78,145,0.6);
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+to{transform:translateY(-110vh);opacity:0}
+}
+
+#typing{min-height:80px}
+
+@media(max-width:600px){
+h1{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+<h1>Для Юльки ❤️</h1>
+<button onclick="enterSite()">Нажми чтобы войти</button>
+</div>
+
+<canvas id="particles"></canvas>
+
+<section>
+<div class="glass">
+<h1>Юлька ❤️</h1>
+<p id="typing"></p>
+<button class="main-btn" onclick="triggerLove()">Я люблю тебя 💞</button>
+</div>
+</section>
+
+<section>
+<div class="glass">
+<h2>Мы вместе уже</h2>
+<div class="timer" id="timer"></div>
+</div>
+</section>
+
+<section>
+<div class="glass">
+<h2>Наши воспоминания 📸</h2>
+<div class="gallery">
+
+<!-- ВСТАВЬ СВОИ ФОТО -->
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+
+</div>
+</div>
+</section>
+
+<audio id="music" loop>
+<source src="cosmos.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ENTER */
+function enterSite(){
+document.getElementById("intro").style.opacity="0";
+setTimeout(()=>document.getElementById("intro").style.display="none",1000);
+document.getElementById("music").play();
+}
+
+/* TYPE TEXT */
+const text="С 14 ноября жизнь стала реально живой. Ты — моя нежность, мой свет, моя Юлька. Спасиюбо тебе за все любовь моя";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,35);
+}
+}
+type();
+
+/* TIMER */
+const startDate=new Date("2022-11-14T00:00:00");
+function updateTimer(){
+const now=new Date();
+const diff=now-startDate;
+
+const d=Math.floor(diff/(1000*60*60*24));
+const h=Math.floor((diff/(1000*60*60))%24);
+const m=Math.floor((diff/1000/60)%60);
+const s=Math.floor((diff/1000)%60);
+
+document.getElementById("timer").innerHTML=`
+<div><strong>${d}</strong><br>дней</div>
+<div><strong>${h}</strong><br>часов</div>
+<div><strong>${m}</strong><br>минут</div>
+<div><strong>${s}</strong><br>секунд</div>
+`;
+}
+setInterval(updateTimer,1000);
+
+/* HEARTS */
+function triggerLove(){
+for(let i=0;i<30;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+}
+
+/* PARTICLES OPTIMIZED */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let particles=[];
+let count=window.innerWidth<600?40:70;
+
+for(let i=0;i<count;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+dx:(Math.random()-0.5)*0.3,
+dy:(Math.random()-0.5)*0.3
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="rgba(255,255,255,0.5)";
+ctx.fill();
+p.x+=p.dx;
+p.y+=p.dy;
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+/* EASTER EGG */
+let clickCount=0;
+document.addEventListener("click",()=>{
+clickCount++;
+if(clickCount===14){
+alert("Пасхалка ❤️\nТы — самое лучшее, что случилось в моей жизни.");
+}
+});
+</script>
+
+</body>
+</html>
